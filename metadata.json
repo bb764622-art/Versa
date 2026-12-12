@@ -1,0 +1,6 @@
+{
+  "name": "VERSA",
+  "description": "Ride Together. Share the Journey. A cost-sharing ride-sharing Android app for bike and car commuters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

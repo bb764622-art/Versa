@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated VERSA user profile with role, vehicle info, verification status, emergency contact, and blocked user IDs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the profile owner" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "Optional user email" },
+        "phone": { "type": "string", "description": "Optional phone number" },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL" },
+        "activeRole": { "type": "string", "enum": ["PASSENGER", "DRIVER"] },
+        "vehicleType": { "type": "string", "enum": ["NONE", "BIKE", "CAR"] },
+        "vehicleModel": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "vehicleColor": { "type": "string" },
+        "vehicleSeats": { "type": "integer" },
+        "emergencyContactName": { "type": "string" },
+        "emergencyContactPhone": { "type": "string" },
+        "emergencyContactRelation": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["UNVERIFIED", "PENDING", "VERIFIED"] },
+        "idDocType": { "type": "string" },
+        "idDocLast4": { "type": "string" },
+        "driverLicenseNumber": { "type": "string" },
+        "blockedUserIds": { "type": "array", "description": "Bounded list of blocked user IDs (max 50)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "activeRole", "vehicleType", "vehicleSeats", "verificationStatus", "blockedUserIds", "createdAt", "updatedAt"]
+    },
+    "RideListing": {
+      "title": "RideListing",
+      "description": "Shared fuel-cost ride offered by a driver on a Bike or Car.",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhotoUrl": { "type": "string" },
+        "driverVerified": { "type": "boolean" },
+        "vehicleType": { "type": "string", "enum": ["BIKE", "CAR"] },
+        "vehicleModel": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "vehicleColor": { "type": "string" },
+        "pickupName": { "type": "string" },
+        "pickupAddress": { "type": "string" },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "destinationName": { "type": "string" },
+        "destinationAddress": { "type": "string" },
+        "destinationLat": { "type": "number" },
+        "destinationLng": { "type": "number" },
+        "routeCorridor": { "type": "string" },
+        "departureTimeMillis": { "type": "integer" },
+        "departureLabel": { "type": "string" },
+        "distanceKm": { "type": "number" },
+        "totalSeats": { "type": "integer" },
+        "availableSeats": { "type": "integer" },
+        "estimatedFuelTotal": { "type": "number" },
+        "fuelContributionPerSeat": { "type": "number" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "FULL", "IN_PROGRESS", "COMPLETED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["driverId", "driverName", "driverVerified", "vehicleType", "vehicleModel", "vehiclePlate", "pickupName", "pickupAddress", "pickupLat", "pickupLng", "destinationName", "destinationAddress", "destinationLat", "destinationLng", "routeCorridor", "departureTimeMillis", "departureLabel", "distanceKm", "totalSeats", "availableSeats", "estimatedFuelTotal", "fuelContributionPerSeat", "status", "createdAt", "updatedAt"]
+    },
+    "RideRequest": {
+      "title": "RideRequest",
+      "description": "Passenger seat request on a ride listing with atomic overbooking protection.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "passengerPhotoUrl": { "type": "string" },
+        "passengerVerified": { "type": "boolean" },
+        "driverName": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["BIKE", "CAR"] },
+        "vehicleModel": { "type": "string" },
+        "pickupName": { "type": "string" },
+        "destinationName": { "type": "string" },
+        "departureLabel": { "type": "string" },
+        "departureTimeMillis": { "type": "integer" },
+        "seatsRequested": { "type": "integer" },
+        "fuelContribution": { "type": "number" },
+        "pickupNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REJECTED", "CANCELLED", "COMPLETED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rideId", "driverId", "passengerId", "passengerName", "passengerVerified", "driverName", "vehicleType", "vehicleModel", "pickupName", "destinationName", "departureLabel", "departureTimeMillis", "seatsRequested", "fuelContribution", "status", "createdAt", "updatedAt"]
+    },
+    "SampleRide": {
+      "title": "SampleRide",
+      "description": "Per-user persisted sample ride listing for single-device prototype testing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverVerified": { "type": "boolean" },
+        "driverRating": { "type": "number" },
+        "vehicleType": { "type": "string", "enum": ["BIKE", "CAR"] },
+        "vehicleModel": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "vehicleColor": { "type": "string" },
+        "pickupName": { "type": "string" },
+        "pickupAddress": { "type": "string" },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "destinationName": { "type": "string" },
+        "destinationAddress": { "type": "string" },
+        "destinationLat": { "type": "number" },
+        "destinationLng": { "type": "number" },
+        "routeCorridor": { "type": "string" },
+        "departureTimeMillis": { "type": "integer" },
+        "departureLabel": { "type": "string" },
+        "distanceKm": { "type": "number" },
+        "totalSeats": { "type": "integer" },
+        "availableSeats": { "type": "integer" },
+        "estimatedFuelTotal": { "type": "number" },
+        "fuelContributionPerSeat": { "type": "number" },
+        "notes": { "type": "string" },
+        "rideStatus": { "type": "string", "enum": ["OPEN", "FULL"] },
+        "bookingStatus": { "type": "string", "enum": ["NONE", "PENDING", "ACCEPTED", "COMPLETED", "CANCELLED"] },
+        "seatsBooked": { "type": "integer" },
+        "pickupNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "driverId", "driverName", "driverVerified", "driverRating", "vehicleType", "vehicleModel", "vehiclePlate", "pickupName", "pickupAddress", "pickupLat", "pickupLng", "destinationName", "destinationAddress", "destinationLat", "destinationLng", "routeCorridor", "departureTimeMillis", "departureLabel", "distanceKm", "totalSeats", "availableSeats", "estimatedFuelTotal", "fuelContributionPerSeat", "rideStatus", "bookingStatus", "seatsBooked", "createdAt", "updatedAt"]
+    },
+    "SampleDriverRequest": {
+      "title": "SampleDriverRequest",
+      "description": "Simulated incoming passenger request for testing driver accept/reject and overbooking guards on solo devices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "rideId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "passengerVerified": { "type": "boolean" },
+        "seatsRequested": { "type": "integer" },
+        "fuelContribution": { "type": "number" },
+        "pickupNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REJECTED", "COMPLETED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "rideId", "passengerName", "passengerVerified", "seatsRequested", "fuelContribution", "status", "createdAt", "updatedAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "Immutable safety report, user block record, or SOS event logged by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reportedUserId": { "type": "string" },
+        "reportedUserName": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "rideId": { "type": "string" },
+        "actionType": { "type": "string", "enum": ["REPORT", "BLOCK", "SOS_LOG"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reportedUserId", "reportedUserName", "reason", "actionType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile isolated to the authenticated user"
+    },
+    "/users/{userId}/sample_rides/{sampleRideId}": {
+      "schema": { "$ref": "#/entities/SampleRide" },
+      "description": "Per-user seeded sample rides for prototype testing"
+    },
+    "/users/{userId}/sample_driver_requests/{reqId}": {
+      "schema": { "$ref": "#/entities/SampleDriverRequest" },
+      "description": "Per-user simulated incoming passenger requests for driver testing"
+    },
+    "/rides/{rideId}": {
+      "schema": { "$ref": "#/entities/RideListing" },
+      "description": "Community ride listings offered by drivers"
+    },
+    "/ride_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/RideRequest" },
+      "description": "Passenger seat requests keyed deterministically as {rideId}_{passengerId}"
+    },
+    "/safety_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Immutable safety reports, block actions, and SOS logs"
+    }
+  }
+}
